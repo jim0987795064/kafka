@@ -117,7 +117,6 @@ public class KTableKTableJoinMerger<K, V> implements KTableProcessorSupplier<K, 
         private KeyValueStoreWrapper<K, V> store;
         private TimestampedTupleForwarder<K, V> tupleForwarder;
 
-        @SuppressWarnings("unchecked")
         @Override
         public void init(final ProcessorContext<K, Change<V>> context) {
             super.init(context);

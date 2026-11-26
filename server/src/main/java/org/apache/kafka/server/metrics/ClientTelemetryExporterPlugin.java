@@ -31,7 +31,7 @@ import java.util.List;
  * server to export client metrics to the registered receivers and exporters, supporting both the deprecated
  * {@link ClientTelemetryReceiver} and the new {@link ClientTelemetryExporter} interfaces.
  */
-@SuppressWarnings({"deprecation", "overloads", "removal"})
+@SuppressWarnings({"overloads", "removal"})
 public class ClientTelemetryExporterPlugin {
 
     private final List<ClientTelemetryReceiver> receivers;

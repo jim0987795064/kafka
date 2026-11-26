@@ -141,7 +141,6 @@ public class InMemoryWindowStoreTest extends AbstractWindowBytesStoreTest {
         store.close();
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     public void shouldRestore() {
         // should be empty initially

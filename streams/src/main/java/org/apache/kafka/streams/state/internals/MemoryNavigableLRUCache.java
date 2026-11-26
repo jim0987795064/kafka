@@ -115,7 +115,6 @@ public class MemoryNavigableLRUCache extends MemoryLRUCache {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <R> QueryResult<R> query(
         final Query<R> query,
         final PositionBound positionBound,

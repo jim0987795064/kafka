@@ -1761,7 +1761,6 @@ public abstract class AbstractDualSchemaRocksDBSegmentedBytesStoreTest {
         assertEquals(10L, deserializeValue(timeOrdered().readOnly(IsolationLevel.READ_COMMITTED).get(storeKey)));
     }
 
-    @SuppressWarnings("unchecked")
     private AbstractRocksDBTimeOrderedSegmentedBytesStore<KeyValueSegment> timeOrdered() {
         return (AbstractRocksDBTimeOrderedSegmentedBytesStore<KeyValueSegment>) bytesStore;
     }

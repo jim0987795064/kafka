@@ -614,7 +614,6 @@ public class LegacyCheckpointingStateStoreTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
     public void shouldLogWarningWhenMigratingToStoreThatDoesNotManageOffsets() throws IOException {
         final File legacyFile = LegacyCheckpointingStateStore.checkpointFileFor(stateDirectory, taskId, null);
         new OffsetCheckpoint(legacyFile).write(Collections.singletonMap(partition, 100L));

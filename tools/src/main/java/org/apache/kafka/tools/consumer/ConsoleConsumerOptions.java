@@ -68,7 +68,6 @@ public final class ConsoleConsumerOptions extends CommandDefaultOptions {
     private final long timeoutMs;
     private final MessageFormatter formatter;
 
-    @SuppressWarnings("deprecation")
     public ConsoleConsumerOptions(String[] args) throws IOException {
         super(args);
         topicOpt = parser.accepts("topic", "The topic to consume from.")
@@ -90,7 +89,6 @@ public final class ConsoleConsumerOptions extends CommandDefaultOptions {
                 .describedAs("consume offset")
                 .ofType(String.class)
                 .defaultsTo("latest");
-        @Deprecated(since = "4.2", forRemoval = true)
         OptionSpec<String> consumerPropertyOpt = parser.accepts("consumer-property", "(DEPRECATED) Consumer config properties in the form key=value. " +
                         "This option will be removed in a future version. Use --command-property instead.")
                 .withRequiredArg()
@@ -100,7 +98,6 @@ public final class ConsoleConsumerOptions extends CommandDefaultOptions {
                 .withRequiredArg()
                 .describedAs("consumer_prop")
                 .ofType(String.class);
-        @Deprecated(since = "4.2", forRemoval = true) 
         OptionSpec<String> consumerConfigOpt = parser.accepts("consumer.config", "(DEPRECATED) Consumer config properties file. Note that " + commandPropertyOpt + " takes precedence over this config. " +
                         "This option will be removed in a future version. Use --command-config instead.")
                 .withRequiredArg()

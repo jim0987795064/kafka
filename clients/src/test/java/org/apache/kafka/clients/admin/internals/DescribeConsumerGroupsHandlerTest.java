@@ -266,7 +266,7 @@ public class DescribeConsumerGroupsHandlerTest {
         assertCompleted(result, expected);
     }
 
-    @SuppressWarnings({"deprecation", "removal"})
+    @SuppressWarnings("removal")
     @Test
     public void testSuccessfulHandleClassicGroupResponse() {
         Collection<MemberDescription> members = singletonList(new MemberDescription(

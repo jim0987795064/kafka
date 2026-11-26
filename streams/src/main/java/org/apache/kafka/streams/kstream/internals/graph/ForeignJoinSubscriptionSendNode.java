@@ -25,7 +25,6 @@ public class ForeignJoinSubscriptionSendNode<K, V> extends ProcessorGraphNode<K,
         super(processorParameters.processorName(), processorParameters);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public void enableVersionedSemantics(final boolean useVersionedSemantics, final String parentNodeName) {
         final ProcessorSupplier<?, ?, ?, ?> processorSupplier = processorParameters().processorSupplier();

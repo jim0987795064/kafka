@@ -80,7 +80,6 @@ public class KTableAggregate<KIn, VIn, VAgg> implements
         private KeyValueStoreWrapper<KIn, VAgg> store;
         private TimestampedTupleForwarder<KIn, VAgg> tupleForwarder;
 
-        @SuppressWarnings("unchecked")
         @Override
         public void init(final ProcessorContext<KIn, Change<VAgg>> context) {
             store = new KeyValueStoreWrapper<>(context, storeName);

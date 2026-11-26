@@ -451,7 +451,6 @@ public class StreamsProducerTest {
         verify(mockedProducer).commitTransaction();
     }
 
-    @SuppressWarnings("removal")
     @Test
     public void shouldAbortTxOnEosAbort() {
         // call `send()` to start a transaction

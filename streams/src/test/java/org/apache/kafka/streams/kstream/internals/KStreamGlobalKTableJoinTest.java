@@ -446,7 +446,6 @@ public class KStreamGlobalKTableJoinTest {
      * stream-globalTable join is used. The joiner should receive the {@link KStream}
      * record's key as {@code readOnlyKey} only.
      */
-    @SuppressWarnings("deprecation")
     @Test
     public void shouldPassStreamKeyAsReadOnlyKeyToDeprecatedJoiner() {
         initWithDeprecatedStreamKeyJoiner(

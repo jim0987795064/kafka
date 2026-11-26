@@ -59,7 +59,6 @@ public class WrappingStoreProvider implements StateStoreProvider {
         this.storeQueryParameters = storeQueryParameters;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public <T> List<T> stores(final String storeName,
                               final QueryableStoreType<T> queryableStoreType) {

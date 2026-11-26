@@ -436,7 +436,6 @@ public class KStreamGlobalKTableLeftJoinTest {
         );
     }
 
-    @SuppressWarnings("deprecation")
     @Test
     public void shouldPassStreamKeyAsReadOnlyKeyToDeprecatedJoiner() {
         initWithDeprecatedStreamKeyJoiner(

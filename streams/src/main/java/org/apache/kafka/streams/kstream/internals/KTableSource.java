@@ -101,7 +101,6 @@ public class KTableSource<KIn, VIn> implements ProcessorSupplier<KIn, VIn, KIn, 
         private TimestampedTupleForwarder<KIn, VIn> tupleForwarder;
         private Sensor droppedRecordsSensor;
 
-        @SuppressWarnings("unchecked")
         @Override
         public void init(final ProcessorContext<KIn, Change<VIn>> context) {
             this.context = context;

@@ -253,7 +253,7 @@ public class IQv2IsolationLevelIntegrationTest {
             }
         }
 
-        @SuppressWarnings({"rawtypes", "unchecked"})
+        @SuppressWarnings("rawtypes")
         private static Object onlyResult(final StateQueryResult result) {
             final QueryResult qr = result.getOnlyPartitionResult();
             if (qr == null || qr.isFailure()) {

@@ -3182,7 +3182,6 @@ public class DelayedShareFetchTest {
         }
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     public void testAsyncReadMinBytesNotSatisfiedClearsAcquiredStateForRetry() throws Exception {
         // On next re-try, tryComplete() must not assume the released locks are still held. Since the acquired
@@ -3190,7 +3189,6 @@ public class DelayedShareFetchTest {
         verifyAsyncReadMinBytesNotSatisfiedClearsAcquiredState(false);
     }
 
-    @SuppressWarnings("unchecked")
     @Test
     public void testAsyncReadMinBytesNotSatisfiedClearsAcquiredStateForOnComplete() throws Exception {
         // On timeout, onComplete() must not assume the released locks are still held. Since the acquired
@@ -3198,6 +3196,7 @@ public class DelayedShareFetchTest {
         verifyAsyncReadMinBytesNotSatisfiedClearsAcquiredState(true);
     }
 
+    @SuppressWarnings("unchecked")
     private void verifyAsyncReadMinBytesNotSatisfiedClearsAcquiredState(boolean requestTimedOut) throws Exception {
         String groupId = "grp";
         Uuid topicId = Uuid.randomUuid();

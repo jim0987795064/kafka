@@ -194,7 +194,6 @@ public class StateManagerUtilConverterTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldReturnIdentityConverterForPlainToHeadersInMemoryKeyValueStore() {
         // in memory kv -> headers kv (using InMemoryTimestampedKeyValueStoreWithHeadersMarker)
         final StateStore mockInnerStore = mock(InMemoryKeyValueStore.class, withSettings().extraInterfaces(HeadersBytesStore.class));
@@ -208,7 +207,6 @@ public class StateManagerUtilConverterTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldReturnTimestampedConverterForTimestampedToHeadersPersistentKeyValueStore() {
         // ts kv -> headers kv
         final WrappedStateStore<?, ?, ?> mockWrapper = mock(WrappedStateStore.class);
@@ -235,7 +233,6 @@ public class StateManagerUtilConverterTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldReturnIdentityConverterForPlainToHeadersInMemoryWindowStore() {
         // in memory window -> headers window (using InMemoryTimestampedWindowStoreWithHeadersMarker)
         final StateStore mockInnerStore = mock(InMemoryWindowStore.class, withSettings().extraInterfaces(HeadersBytesStore.class));
@@ -249,7 +246,6 @@ public class StateManagerUtilConverterTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldReturnTimestampedConverterForTimestampedToHeadersPersistentWindowStore() {
         // ts window -> headers window
         final WrappedStateStore<?, ?, ?> mockWrapper = mock(WrappedStateStore.class);
@@ -276,7 +272,6 @@ public class StateManagerUtilConverterTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldReturnSessionHeadersConverterForPlainToHeadersInMemorySessionStore() {
         // in memory session -> headers session (using InMemorySessionStoreWithHeadersMarker)
         final StateStore mockInnerStore = mock(InMemorySessionStore.class, withSettings().extraInterfaces(HeadersBytesStore.class));

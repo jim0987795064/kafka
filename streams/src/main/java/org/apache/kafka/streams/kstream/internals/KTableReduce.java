@@ -76,7 +76,6 @@ public class KTableReduce<K, V> implements KTableProcessorSupplier<K, V, K, V> {
         private KeyValueStoreWrapper<K, V> store;
         private TimestampedTupleForwarder<K, V> tupleForwarder;
 
-        @SuppressWarnings("unchecked")
         @Override
         public void init(final ProcessorContext<K, Change<V>> context) {
             store = new KeyValueStoreWrapper<>(context, storeName);

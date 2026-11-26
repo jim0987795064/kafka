@@ -38,7 +38,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@SuppressWarnings("unchecked")
 public class CoordinatorTimerImplTest {
     private static final LogContext LOG_CONTEXT = new LogContext();
     private static final String TIMER_KEY = "timer-key";

@@ -156,7 +156,7 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
             0L, 0L, 0, "topic", new org.apache.kafka.common.header.internals.RecordHeaders()));
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings("unchecked")
     private void setUpWithExpectSerdes() {
         setUp();
         when(context.keySerde()).thenReturn((Serde) Serdes.String());
@@ -792,7 +792,6 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldUseHeadersFromValueToDeserializeKeyInRange() {
         setUp();
 
@@ -818,7 +817,6 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldUseHeadersFromValueToDeserializeKeyInReverseRange() {
         setUp();
 
@@ -844,7 +842,6 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldUseHeadersFromValueToDeserializeKeyInAll() {
         setUp();
 
@@ -870,7 +867,6 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldUseHeadersFromValueToDeserializeKeyInReverseAll() {
         setUp();
 
@@ -896,7 +892,6 @@ public class MeteredTimestampedKeyValueStoreWithHeadersTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void shouldUseHeadersFromValueToDeserializeKeyInPrefixScan() {
         setUp();
 

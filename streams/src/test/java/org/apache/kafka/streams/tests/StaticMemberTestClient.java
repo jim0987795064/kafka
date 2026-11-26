@@ -36,7 +36,6 @@ public class StaticMemberTestClient {
     private static final String TEST_NAME = "StaticMemberTestClient";
     private static final String PERSISTENT_PROCESS_ID_STORE_ENABLED = "persistent.process.id.store.enabled";
 
-    @SuppressWarnings("unchecked")
     public static void main(final String[] args) throws Exception {
         if (args.length < 1) {
             System.err.println(TEST_NAME + " requires one argument (properties-file) but none provided: ");

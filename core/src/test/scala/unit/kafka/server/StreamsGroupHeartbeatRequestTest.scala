@@ -29,6 +29,7 @@ import org.apache.kafka.common.errors.{InvalidConfigurationException, Unsupporte
 import org.apache.kafka.server.common.Feature
 import org.junit.jupiter.api.Assertions.{assertEquals, assertNotNull, assertThrows, assertTrue}
 
+import java.util.Optional
 import java.util.concurrent.ExecutionException
 import scala.jdk.CollectionConverters._
 
@@ -976,8 +977,25 @@ class StreamsGroupHeartbeatRequestTest(cluster: ClusterInstance) extends GroupCo
       }, "Member 2 did not pick up updated task.offset.interval.ms within the timeout period.")
 
       // Verify both members picked up change of `acceptable.recovery.lag`
-      assertEquals(5_000, streamsGroupHeartbeatResponse1.acceptableRecoveryLag(), "Member 1 should pickup acceptable.recovery.lag change")
-      assertEquals(5_000, streamsGroupHeartbeatResponse2.acceptableRecoveryLag(), "Member 2 should pickup acceptable.recovery.lag change")
+      TestUtils.waitUntilTrue(() => {
+        streamsGroupHeartbeatResponse1 = streamsGroupHeartbeat(
+          groupId = groupId,
+          memberId = memberId1,
+          memberEpoch = streamsGroupHeartbeatResponse1.memberEpoch()
+        )
+        streamsGroupHeartbeatResponse1.errorCode == Errors.NONE.code() &&
+          streamsGroupHeartbeatResponse1.acceptableRecoveryLag() == 5_000
+      }, "Member 1 did not pick up updated acceptable.recovery.lag within the timeout period.")
+
+      TestUtils.waitUntilTrue(() => {
+        streamsGroupHeartbeatResponse2 = streamsGroupHeartbeat(
+          groupId = groupId,
+          memberId = memberId2,
+          memberEpoch = streamsGroupHeartbeatResponse2.memberEpoch()
+        )
+        streamsGroupHeartbeatResponse2.errorCode == Errors.NONE.code() &&
+          streamsGroupHeartbeatResponse2.acceptableRecoveryLag() == 5_000
+      }, "Member 2 did not pick up updated acceptable.recovery.lag within the timeout period.")
 
     } finally {
       admin.close()
@@ -1069,6 +1087,66 @@ class StreamsGroupHeartbeatRequestTest(cluster: ClusterInstance) extends GroupCo
         s"Expected InvalidConfigurationException but got ${executionException.getCause}")
       assertTrue(executionException.getCause.getMessage.contains("'does-not-exist' is not a registered task assignor"),
         s"Unexpected error message: ${executionException.getCause.getMessage}")
+    } finally {
+      admin.close()
+    }
+  }
+
+  @ClusterTest
+  def testStreamsGroupSelectsSpreadAssignorWithoutBrokerConfig(): Unit = {
+    val admin = cluster.admin()
+    val groupId = "test-group"
+    val topicName = "test-topic"
+
+    try {
+      TestUtils.createOffsetsTopicWithAdmin(
+        admin = admin,
+        brokers = cluster.brokers.values().asScala.toSeq,
+        controllers = cluster.controllers().values().asScala.toSeq
+      )
+
+      TestUtils.createTopicWithAdmin(
+        admin = admin,
+        brokers = cluster.brokers.values().asScala.toSeq,
+        controllers = cluster.controllers().values().asScala.toSeq,
+        topic = topicName,
+        numPartitions = 3
+      )
+      TestUtils.waitUntilTrue(() => {
+        admin.listTopics().names().get().contains(topicName)
+      }, msg = s"Topic $topicName is not available to the group coordinator")
+
+      // Every built-in assignor is registered by default, so a group can select the spread assignor without
+      // any broker configuration.
+      val groupConfigResource = new ConfigResource(ConfigResource.Type.GROUP, groupId)
+      val spreadAlterOp = new AlterConfigOp(
+        new ConfigEntry(GroupConfig.STREAMS_ASSIGNOR_NAME_CONFIG, "spread"),
+        AlterConfigOp.OpType.SET
+      )
+      admin.incrementalAlterConfigs(
+        Map(groupConfigResource -> List(spreadAlterOp).asJavaCollection).asJava
+      ).all().get()
+
+      TestUtils.waitUntilTrue(() => {
+        streamsGroupHeartbeat(
+          groupId = groupId,
+          memberId = "test-member",
+          rebalanceTimeoutMs = 1000,
+          activeTasks = List.empty,
+          standbyTasks = List.empty,
+          warmupTasks = List.empty,
+          topology = createMockTopology(topicName)
+        ).errorCode == Errors.NONE.code()
+      }, "StreamsGroupHeartbeatRequest did not succeed within the timeout period.")
+
+      // The described assignor is the one the coordinator resolves the group config to, which would be the
+      // default sticky assignor if "spread" were not registered. Group config propagation is asynchronous,
+      // so wait for it.
+      var assignorName: Optional[String] = Optional.empty()
+      TestUtils.waitUntilTrue(() => {
+        assignorName = admin.describeStreamsGroups(List(groupId).asJava).all().get().get(groupId).assignorName()
+        assignorName == Optional.of("spread")
+      }, s"Expected the group to report the spread assignor, but it reported $assignorName.")
     } finally {
       admin.close()
     }
